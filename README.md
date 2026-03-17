@@ -29,7 +29,7 @@ This project demonstrates how **embedded systems and sensor-based automation** c
 | Jumper Wires | As required |
 | Power Supply | 1 |
 
----
+--
 
 ## ⚙️ Working Principle
 
