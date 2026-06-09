@@ -1,19 +1,18 @@
 # ♿ Accessible Smart Wheelchair for Visually Impaired
 
-## 📌 Overview
-The **Accessible Smart Wheelchair** is an Arduino-based assistive technology project designed to improve mobility and safety for visually impaired individuals. The system uses an **ultrasonic sensor to detect obstacles** and alerts the user using a **buzzer**, while automatically stopping the wheelchair to prevent collisions.
+An **Arduino-based assistive technology project** designed to improve mobility and safety for visually impaired individuals. Uses an ultrasonic sensor to detect obstacles and automatically stops the wheelchair while alerting the user via buzzer.
 
-This project demonstrates how **embedded systems and sensor-based automation** can be used to build affordable accessibility solutions.
+Demonstrates how **embedded systems and sensor-based automation** can build affordable accessibility solutions.
 
 ---
 
 ## ✨ Features
 
-- 🧭 **Obstacle Detection** using Ultrasonic Sensor (HC-SR04)  
-- 🔊 **Audio Alert System** using buzzer  
-- 🛑 **Automatic Stop Mechanism** when obstacles are detected  
-- ⚙️ **Motor Control** using L298N Motor Driver  
-- 🔌 **Arduino-based embedded system design**
+- 🧭 Obstacle detection using Ultrasonic Sensor (HC-SR04)
+- 🔊 Audio alert via buzzer on obstacle detection
+- 🛑 Automatic motor stop when obstacle within 30cm
+- ⚙️ Dual motor control via L298N Motor Driver
+- 🔌 Arduino-based embedded system design
 
 ---
 
@@ -29,17 +28,15 @@ This project demonstrates how **embedded systems and sensor-based automation** c
 | Jumper Wires | As required |
 | Power Supply | 1 |
 
---
+---
 
 ## ⚙️ Working Principle
 
-1. The **ultrasonic sensor** continuously measures the distance to objects in front of the wheelchair.
-2. The measured distance is sent to the **Arduino microcontroller**.
-3. If an obstacle is detected within **30 cm**, the system:
-   - Stops the motors
-   - Activates the **buzzer** to alert the user.
-4. If no obstacle is detected, the wheelchair **continues moving forward**.
-5. This mechanism helps users **navigate safely and avoid collisions**.
+1. Ultrasonic sensor continuously measures distance to objects ahead
+2. Distance value sent to Arduino for processing
+3. **Obstacle ≤ 30cm** → motors stop + buzzer activates
+4. **No obstacle** → wheelchair continues moving forward
+5. Cycle repeats every 100ms for real-time responsiveness
 
 ---
 
@@ -59,18 +56,14 @@ This project demonstrates how **embedded systems and sensor-based automation** c
 
 ---
 
-## 💻 Arduino Code
+## 💻 Code
 
-Upload the code from `AccessibleWheelchair.ino`.
+**File:** `AccessibleWheelchair.ino`
 
 ```cpp
-// Accessible Smart Wheelchair for Visually Impaired
-// Obstacle Detection + Audio Alert + Motor Control
-
 #define TRIG_PIN 9
 #define ECHO_PIN 10
-#define BUZZER 8
-
+#define BUZZER   8
 #define IN1 2
 #define IN2 3
 #define IN3 4
@@ -85,30 +78,23 @@ void setup() {
   pinMode(TRIG_PIN, OUTPUT);
   pinMode(ECHO_PIN, INPUT);
   pinMode(BUZZER, OUTPUT);
-
-  pinMode(IN1, OUTPUT);
-  pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT);
-  pinMode(IN4, OUTPUT);
-
-  pinMode(ENA, OUTPUT);
-  pinMode(ENB, OUTPUT);
-
+  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
+  pinMode(ENA, OUTPUT); pinMode(ENB, OUTPUT);
   digitalWrite(ENA, HIGH);
   digitalWrite(ENB, HIGH);
-
   Serial.begin(9600);
 }
 
 void loop() {
-
+  // Trigger ultrasonic pulse
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
-
   digitalWrite(TRIG_PIN, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIG_PIN, LOW);
 
+  // Calculate distance
   duration = pulseIn(ECHO_PIN, HIGH);
   distance = duration * 0.034 / 2;
 
@@ -118,8 +104,7 @@ void loop() {
   if (distance > 0 && distance <= 30) {
     stopWheelchair();
     digitalWrite(BUZZER, HIGH);
-  } 
-  else {
+  } else {
     moveForward();
     digitalWrite(BUZZER, LOW);
   }
@@ -128,35 +113,38 @@ void loop() {
 }
 
 void moveForward() {
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
-
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
 }
 
 void stopWheelchair() {
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, LOW);
-
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, LOW);
+  digitalWrite(IN1, LOW); digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW); digitalWrite(IN4, LOW);
 }
+```
 
+---
 
-🚀 How to Run the Project
-Assemble the hardware components according to the pin configuration table.
-Install the Arduino IDE.
-Upload the file:
-AccessibleWheelchair.ino
-Connect the power supply to the Arduino and motor driver.
-Place an object in front of the sensor to test obstacle detection and automatic stopping.
-🔮 Future Improvements
-Add voice navigation assistance
-Integrate multiple ultrasonic sensors for 360° obstacle detection
-Implement GPS tracking for outdoor navigation
-Add mobile app control via Bluetooth or WiFi
-Integrate AI-based navigation assistance
-📷 Project Preview
-Add project images or demonstration videos here:
-images/wheelchair-demo.jpg
+## 🚀 How to Run
+
+1. Assemble hardware per the pin configuration table
+2. Open **Arduino IDE** and load `AccessibleWheelchair.ino`
+3. Upload to Arduino board
+4. Connect power supply to Arduino and motor driver
+5. Place an object within 30cm of the sensor to test obstacle detection
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] Voice navigation assistance
+- [ ] Multiple ultrasonic sensors for 360° obstacle detection
+- [ ] GPS tracking for outdoor navigation
+- [ ] Bluetooth / WiFi mobile app control
+- [ ] AI-based navigation assistance
+
+---
+
+## 📷 Project Preview
+
+> Add project images or demo video links here.
